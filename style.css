@@ -1,0 +1,125 @@
+:root {
+    --roxo-principal: #9C27B0; /* tom 1 */
+    --roxo-claro: #A678B8;     /* tom 2 */
+    --roxo-suave: #A175C7;     /* tom 8 */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, var(--roxo-suave), #ede9fe);
+    color: #2e1065;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, var(--roxo-principal), var(--roxo-claro));
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    box-shadow: 0 5px 20px rgba(156, 39, 176, 0.3);
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    opacity: 0.9;
+}
+
+/* CONTAINER */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 40px;
+}
+
+/* CARDS */
+.card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(156, 39, 176, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* efeito suave */
+.card::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 5px;
+    top: 0;
+    left: 0;
+    background: linear-gradient(90deg, var(--roxo-principal), var(--roxo-claro));
+}
+
+/* HOVER */
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(156, 39, 176, 0.2);
+}
+
+/* TITULOS */
+.card h2 {
+    color: var(--roxo-principal);
+    margin-bottom: 10px;
+}
+
+/* TEXTO */
+.card p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* BOTÃO */
+.card a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, var(--roxo-principal), var(--roxo-claro));
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+/* HOVER BOTÃO */
+.card a:hover {
+    background: linear-gradient(135deg, #7b1fa2, var(--roxo-principal));
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--roxo-claro);
+    color: white;
+    margin-top: 20px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+}
